@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Técnico Interactivo: La Importancia de tus Herramientas</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+        }
+        /* Animaciones suaves */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Estilo de cuadrícula técnica sutil */
+        .tech-grid {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col tech-grid antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Barra de Navegación Superior -->
+    <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/20">
+                    <i class="ph-bold ph-wrench text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                        Taller Técnico <span class="text-cyan-400">Interactivo</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">La Importancia de tus Herramientas de Soporte</p>
+                </div>
+            </div>
+
+            <!-- Selector de Modos -->
+            <nav class="flex bg-slate-900 p-1.5 rounded-xl border border-slate-800 w-full sm:w-auto">
+                <button id="tab-explore" onclick="switchMode('explore')" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 shadow-md">
+                    <i class="ph-bold ph-toolbox text-lg"></i>
+                    <span>Explorar Equipos</span>
+                </button>
+                <button id="tab-quiz" onclick="switchMode('quiz')" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-400 hover:text-white">
+                    <i class="ph-bold ph-exam text-lg"></i>
+                    <span>Cuestionario Práctico</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: EXPLORAR EQUIPOS (GALERÍA Y FICHAS TÉCNICAS)   -->
+        <!-- ========================================================= -->
+        <section id="section-explore" class="space-y-6">
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-2">
+                        <i class="ph-fill ph-sparkle"></i> Banco de Trabajo de Hardware
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Conoce tus 5 herramientas esenciales</h2>
+                    <p class="text-sm text-slate-400 mt-1">Haz clic en <strong class="text-cyan-400">"¿Por qué es importante?"</strong> en cada equipo para estudiar su ficha técnica, uso correcto y riesgos de omitirlo.</p>
+                </div>
+                <button onclick="switchMode('quiz')" class="w-full md:w-auto px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/15 shrink-0">
+                    <span>Ir al Cuestionario</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Grid de Tarjetas de Herramientas -->
+            <div id="tools-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: CUESTIONARIO INTERACTIVO                       -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="hidden max-w-3xl mx-auto">
+            <!-- Encabezado y Progreso del Cuestionario -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="quiz-progress-label" class="text-xs font-bold uppercase tracking-wider text-cyan-400">Equipo 1 de 5</span>
+                    <span id="quiz-score-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-amber-400 border border-slate-700">
+                        Puntaje: 0 pts
+                    </span>
+                </div>
+                <!-- Barra de progreso -->
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-amber-400 transition-all duration-500" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <!-- Contenedor de la Pregunta Activa -->
+            <div id="quiz-card-container" class="bg-slate-900/95 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl animate-card">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL DE FICHA TÉCNICA DETALLADA                          -->
+    <!-- ========================================================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl animate-card">
+            <!-- Cabecera del Modal -->
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-950 border-b border-slate-800">
+                <div class="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+                    <i class="ph-bold ph-cpu text-lg"></i>
+                    <span id="modal-category">Ficha Técnica de Soporte</span>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo del Modal -->
+            <div class="p-6 max-h-[80vh] overflow-y-auto space-y-5">
+                <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                    <div id="modal-img-wrapper" class="w-32 h-32 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                        <!-- Imagen insertada por JS -->
+                    </div>
+                    <div>
+                        <h3 id="modal-title" class="text-xl font-extrabold text-white">Nombre del Equipo</h3>
+                        <p id="modal-subtitle" class="text-xs text-amber-400 font-medium mt-1">Herramienta Crítica de Mantenimiento</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-4">
+                        <h4 class="font-bold text-cyan-400 flex items-center gap-2 mb-1.5">
+                            <i class="ph-bold ph-check-circle"></i> Función Principal e Importancia
+                        </h4>
+                        <p id="modal-function" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-4">
+                        <h4 class="font-bold text-emerald-400 flex items-center gap-2 mb-1.5">
+                            <i class="ph-bold ph-clock-countdown"></i> ¿Cuándo debes usarla?
+                        </h4>
+                        <p id="modal-when" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-rose-950/30 border border-rose-800/40 rounded-xl p-4">
+                        <h4 class="font-bold text-rose-400 flex items-center gap-2 mb-1.5">
+                            <i class="ph-bold ph-warning-octagon"></i> ¿Qué pasa si NO la usas o la reemplazas mal?
+                        </h4>
+                        <p id="modal-risk" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie del Modal -->
+            <div class="px-6 py-4 bg-slate-950 border-t border-slate-800 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
+                    Entendido, volver al taller
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de Página -->
+    <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+        Taller Técnico Interactivo • Guía Visual de Mantenimiento y Soporte de Sistemas
+    </footer>
+
+    <script>
+        // =========================================================================
+        // BASE DE DATOS DE HERRAMIENTAS (USANDO EXACTAMENTE LOS ARCHIVOS LOCALES)
+        // =========================================================================
+        const toolsData = [
+            {
+                id: 'destornillador',
+                name: 'Kit de Destornilladores de Precisión',
+                file: 'destornilaldor.jfif', // Nombre exacto del archivo subido
+                category: 'Ensamblaje y Desarme',
+                shortDesc: 'Juego magnético con múltiples puntas intercambiables para tornillería electrónica.',
+                importance: 'Es la llave de acceso a cualquier dispositivo. Permite abrir carcasas de laptops, retirar discos M.2, desmontar placas base y tarjetas gráficas aplicando el torque exacto sin barrer las cabezas de los tornillos.',
+                whenToUse: 'En todo mantenimiento físico, actualización de memoria RAM/SSD, cambio de baterías internas o desmontaje de gabinetes y portátiles.',
+                risk: 'Usar cuchillos, tijeras o destornilladores muy grandes barre los tornillos (dejando el equipo imposible de abrir) o provoca resbalones que rayan y destruyen pistas de la tarjeta madre.',
+                svgFallback: `<svg viewBox="0 0 120 120" class="w-20 h-20 text-amber-400" fill="none" stroke="currentColor" stroke-width="4"><rect x="25" y="15" width="70" height="90" rx="8"/><line x1="45" y1="30" x2="45" y2="90"/><line x1="65" y1="35" x2="80" y2="35"/><line x1="65" y1="50" x2="80" y2="50"/><line x1="65" y1="65" x2="80" y2="65"/></svg>`,
+                question: 'Observa este Kit de Destornilladores de Precisión. ¿Cuál es su importancia crítica en el soporte de hardware?',
+                options: [
+                    {
+                        text: 'Permite abrir equipos y retirar componentes delicados con la punta exacta sin dañar los tornillos ni rayar la placa.',
+                        correct: true,
+                        feedback: '¡Exacto! Cada tornillo en laptops y placas tiene una medida específica (Phillips, Torx, Pentalobe). La precisión evita daños físicos irreversibles.'
+                    },
+                    {
+                        text: 'Sirve para medir el voltaje de la fuente de poder cuando la computadora no enciende.',
+                        correct: false,
+                        feedback: 'Incorrecto. Para medir voltaje se utiliza un multímetro; el kit de precisión es exclusivamente para mecánica y tornillería.'
+                    },
+                    {
+                        text: 'Se utiliza para eliminar virus del disco duro mediante magnetismo.',
+                        correct: false,
+                        feedback: 'Incorrecto. Aunque las puntas son imantadas para sostener tornillos pequeños, no tienen ninguna relación con la limpieza de software.'
+                    }
+                ]
+            },
+            {
+                id: 'soplador',
+                name: 'Soplador de Aire Eléctrico Portátil',
+                file: 'soplador.webp', // Nombre exacto del archivo subido
+                category: 'Limpieza Preventiva',
+                shortDesc: 'Expulsor de aire a alta velocidad diseñado para remover polvo acumulado sin contacto físico.',
+                importance: 'El polvo actúa como una manta térmica que atrapa el calor dentro del gabinete y bloquea las aspas de los ventiladores. Este equipo expulsa la suciedad de disipadores y fuentes de poder de forma segura y ecológica.',
+                whenToUse: 'Durante el mantenimiento preventivo periódico (cada 6 meses) o cuando notes que los ventiladores hacen mucho ruido y el equipo se calienta.',
+                risk: 'Si no se retira el polvo o si se limpia con brochas comunes o aspiradoras caseras, se genera electricidad estática que puede quemar microchips al instante.',
+                svgFallback: `<svg viewBox="0 0 120 120" class="w-20 h-20 text-cyan-400" fill="none" stroke="currentColor" stroke-width="4"><path d="M25 45h55l15-10v40l-15-10H25z"/><rect x="45" y="65" width="22" height="35" rx="4"/><path d="M98 48h12M98 55h15M98 62h12"/></svg>`,
+                question: '¿Por qué es fundamental utilizar un Soplador de Aire Eléctrico en el mantenimiento de una PC?',
+                options: [
+                    {
+                        text: 'Para enfriar el procesador mientras el usuario ejecuta videojuegos pesados.',
+                        correct: false,
+                        feedback: 'Incorrecto. El soplador es una herramienta de mantenimiento con el equipo apagado, no un sistema de refrigeración permanente.'
+                    },
+                    {
+                        text: 'Elimina el polvo acumulado en disipadores y ranuras sin tocar los circuitos ni generar estática, evitando el sobrecalentamiento.',
+                        correct: true,
+                        feedback: '¡Correcto! Remover el polvo sin contacto físico evita obstrucciones térmicas y previene descargas electrostáticas en la placa.'
+                    },
+                    {
+                        text: 'Sirve para secar la pasta térmica recién aplicada antes de encender el equipo.',
+                        correct: false,
+                        feedback: 'Incorrecto. La pasta térmica nunca debe secarse; debe mantenerse fluida entre el procesador y el disipador.'
+                    }
+                ]
+            },
+            {
+                id: 'pasta',
+                name: 'Pasta Térmica (Compuesto Disipador)',
+                file: 'pasta termica.jfif', // Nombre exacto del archivo subido
+                category: 'Gestión Térmica',
+                shortDesc: 'Compuesto de alta conductividad térmica en jeringa con espátula aplicadora.',
+                importance: 'Rellena las imperfecciones microscópicas entre la superficie metálica del procesador (CPU/GPU) y el disipador de calor, permitiendo que el calor se transfiera eficientemente fuera del chip.',
+                whenToUse: 'Siempre que desmontes el disipador del procesador, cuando armes una PC nueva o cada 1 a 2 años si las temperaturas del CPU superan los 85°C.',
+                risk: 'Sin pasta térmica (o con pasta seca como piedra), el procesador alcanza los 100°C en segundos, provocando apagones repentinos (thermal throttling) o daño permanente al silicio.',
+                svgFallback: `<svg viewBox="0 0 120 120" class="w-20 h-20 text-slate-300" fill="none" stroke="currentColor" stroke-width="4"><path d="M35 85l45-45 10 10-45 45-15 5z"/><line x1="80" y1="40" x2="95" y2="25"/><line x1="88" y1="18" x2="102" y2="32"/></svg>`,
+                question: '¿Cuál es la función vital de esta Pasta Térmica al realizar soporte a un procesador?',
+                options: [
+                    {
+                        text: 'Pegar permanentemente el procesador a la tarjeta madre para que no se salga.',
+                        correct: false,
+                        feedback: 'Incorrecto. La pasta térmica no es un pegamento; el procesador se sujeta mediante el mecanismo del socket.'
+                    },
+                    {
+                        text: 'Aislar la electricidad estática de las memorias RAM.',
+                        correct: false,
+                        feedback: 'Incorrecto. No se aplica en las memorias RAM; su función es puramente transferencia de calor.'
+                    },
+                    {
+                        text: 'Conducir el calor desde el procesador hacia el disipador rellenando micro-espacios de aire, evitando que el chip se queme.',
+                        correct: true,
+                        feedback: '¡Excelente! El aire es un mal conductor del calor; la pasta térmica crea el puente térmico indispensable para mantener temperaturas seguras.'
+                    }
+                ]
+            },
+            {
+                id: 'limpiacontactos',
+                name: 'Limpiador de Contactos Eléctricos',
+                file: 'limpia contactos }.jfif', // Nombre exacto del archivo subido
+                category: 'Limpieza Electrónica',
+                shortDesc: 'Aerosol dieléctrico de evaporación rápida libre de residuos para circuitos.',
+                importance: 'Disuelve grasa, sulfatación, polvo adherido y oxidación leve en conectores metálicos, ranuras PCIe, zócalos de RAM y puertos USB sin conducir electricidad ni dejar humedad.',
+                whenToUse: 'Cuando una PC enciende pero no da video (pitidos de RAM), cuando los puertos fallan por suciedad o al restaurar tarjetas electrónicas sulfatadas.',
+                risk: 'Limpiar circuitos con agua, alcohol común de farmacia (que contiene mucha agua) o limpiadores domésticos provoca cortocircuitos y corrosión inmediata.',
+                svgFallback: `<svg viewBox="0 0 120 120" class="w-20 h-20 text-amber-400" fill="none" stroke="currentColor" stroke-width="4"><rect x="42" y="35" width="36" height="65" rx="6"/><rect x="50" y="20" width="20" height="15" rx="2"/><line x1="70" y1="26" x2="98" y2="22"/></svg>`,
+                question: 'Una PC enciende sus ventiladores pero no da imagen en pantalla por suciedad en los pines de la RAM. ¿Por qué es clave el Limpia Contactos?',
+                options: [
+                    {
+                        text: 'Porque remueve óxido y suciedad de los pines y ranuras evaporándose al instante sin dejar residuos ni causar cortocircuitos.',
+                        correct: true,
+                        feedback: '¡Muy bien! Al ser dieléctrico y de secado ultra rápido, restaura la conductividad eléctrica de forma segura.'
+                    },
+                    {
+                        text: 'Porque lubrica los rodamientos internos del disco duro mecánico.',
+                        correct: false,
+                        feedback: 'Incorrecto. Jamás debe abrirse un disco duro mecánico fuera de una cámara limpia ni aplicar aerosoles en su interior.'
+                    },
+                    {
+                        text: 'Sirve para limpiar la pantalla LCD del monitor y quitar rayones.',
+                        correct: false,
+                        feedback: 'Incorrecto. Los solventes del limpia contactos pueden dañar el recubrimiento antirreflejo de las pantallas.'
+                    }
+                ]
+            },
+            {
+                id: 'cautin',
+                name: 'Cautín / Soldador Eléctrico Digital',
+                file: 'cautin.webp', // Nombre exacto del archivo subido
+                category: 'Reparación Electrónica',
+                shortDesc: 'Herramienta de precisión con control digital de temperatura para soldadura con estaño.',
+                importance: 'Permite reparar a nivel componente: reemplazar capacitores inflados, reconstruir pistas rotas, cambiar puertos de carga dañados en laptops o reparar cables cortados.',
+                whenToUse: 'En soporte técnico avanzado cuando una falla no se resuelve cambiando módulos completos, sino soldando componentes en la placa.',
+                risk: 'Intentar unir cables o pines simplemente retorciéndolos o usando cautines sin control de temperatura levanta las pistas de cobre y deja la placa irreparable.',
+                svgFallback: `<svg viewBox="0 0 120 120" class="w-20 h-20 text-cyan-400" fill="none" stroke="currentColor" stroke-width="4"><line x1="25" y1="95" x2="55" y2="65"/><rect x="50" y="45" width="32" height="14" rx="4" transform="rotate(-45 50 45)"/><path d="M78 38l18-18"/></svg>`,
+                question: '¿Para qué resulta indispensable contar con un Cautín Eléctrico Digital en un taller de soporte técnico?',
+                options: [
+                    {
+                        text: 'Para derretir los precintos plásticos de seguridad de los gabinetes nuevos.',
+                        correct: false,
+                        feedback: 'Incorrecto. Para cortar precintos se usa una pinza de corte frío; quemar plástico daña la punta del cautín y genera gases tóxicos.'
+                    },
+                    {
+                        text: 'Para realizar reparaciones electrónicas precisas con estaño, como cambiar puertos dañados o capacitores defectuosos en placas.',
+                        correct: true,
+                        feedback: '¡Correcto! Un cautín con control digital permite trabajar a la temperatura exacta para soldar y desoldar componentes sin quemar la placa base.'
+                    },
+                    {
+                        text: 'Para reiniciar la memoria BIOS haciendo contacto en la pila de la placa madre.',
+                        correct: false,
+                        feedback: 'Incorrecto. El reinicio de BIOS se hace retirando la batería CR2032 o usando el jumper CMOS con el equipo apagado.'
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // ESTADO DE LA APLICACIÓN
+        // =========================================================================
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
+
+        // =========================================================================
+        // INICIALIZACIÓN DE LA GALERÍA ("EXPLORAR EQUIPOS")
+        // =========================================================================
+        function renderGallery() {
+            const gallery = document.getElementById('tools-gallery');
+            gallery.innerHTML = '';
+
+            toolsData.forEach((tool, index) => {
+                const card = document.createElement('article');
+                card.className = 'bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl animate-card';
+                card.style.animationDelay = `${index * 70}ms`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Contenedor de Imagen con fondo blanco limpio para fotos de producto -->
+                        <div class="relative h-52 bg-white p-4 flex items-center justify-center overflow-hidden group">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-950/85 text-cyan-400 backdrop-blur-sm">
+                                ${tool.category}
+                            </span>
+                            <img 
+                                src="${tool.file}" 
+                                alt="${tool.name}" 
+                                class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <!-- Fallback SVG por si el HTML se abre sin las imágenes en la misma carpeta -->
+                            <div class="hidden flex-col items-center justify-center text-center p-4 bg-slate-900 w-full h-full rounded-xl">
+                                ${tool.svgFallback}
+                                <span class="text-[11px] text-slate-400 mt-2 font-mono">${tool.file}</span>
+                            </div>
+                        </div>
+
+                        <!-- Información Breve -->
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-white leading-snug">${tool.name}</h3>
+                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${tool.shortDesc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Ficha Técnica -->
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openToolModal('${tool.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 text-cyan-400 hover:text-slate-950 border border-slate-700 hover:border-cyan-400 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-info text-lg"></i>
+                            <span>¿Por qué es importante?</span>
+                        </button>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // CONTROL DEL MODAL DE FICHA TÉCNICA
+        // =========================================================================
+        function openToolModal(toolId) {
+            const tool = toolsData.find(t => t.id === toolId);
+            if (!tool) return;
+
+            document.getElementById('modal-category').textContent = tool.category;
+            document.getElementById('modal-title').textContent = tool.name;
+            document.getElementById('modal-function').textContent = tool.importance;
+            document.getElementById('modal-when').textContent = tool.whenToUse;
+            document.getElementById('modal-risk').textContent = tool.risk;
+
+            const imgWrapper = document.getElementById('modal-img-wrapper');
+            imgWrapper.innerHTML = `
+                <img src="${tool.file}" alt="${tool.name}" class="max-h-full max-w-full object-contain"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden items-center justify-center w-full h-full bg-slate-900 rounded-lg">
+                    ${tool.svgFallback}
+                </div>
+            `;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Cerrar modal al hacer clic fuera de la caja
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') closeModal();
+        });
+
+        // =========================================================================
+        // CAMBIO ENTRE MODOS ("EXPLORAR EQUIPOS" vs "CUESTIONARIO")
+        // =========================================================================
+        function switchMode(mode) {
+            const secExplore = document.getElementById('section-explore');
+            const secQuiz = document.getElementById('section-quiz');
+            const tabExplore = document.getElementById('tab-explore');
+            const tabQuiz = document.getElementById('tab-quiz');
+
+            if (mode === 'explore') {
+                secExplore.classList.remove('hidden');
+                secQuiz.classList.add('hidden');
+
+                tabExplore.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 shadow-md';
+                tabQuiz.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-400 hover:text-white';
+            } else {
+                secExplore.classList.add('hidden');
+                secQuiz.classList.remove('hidden');
+
+                tabQuiz.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow-md';
+                tabExplore.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-400 hover:text-white';
+
+                startQuiz();
+            }
+        }
+
+        // =========================================================================
+        // LÓGICA DEL CUESTIONARIO INTERACTIVO
+        // =========================================================================
+        function startQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const container = document.getElementById('quiz-card-container');
+            const progressLabel = document.getElementById('quiz-progress-label');
+            const progressBar = document.getElementById('quiz-progress-bar');
+            const scoreBadge = document.getElementById('quiz-score-badge');
+
+            scoreBadge.textContent = `Puntaje: ${quizScore} / ${toolsData.length * 100} pts`;
+
+            // Pantalla de Resultados Finales
+            if (currentQuizIndex >= toolsData.length) {
+                progressLabel.textContent = 'Evaluación Completada';
+                progressBar.style.width = '100%';
+
+                const percentage = Math.round((quizScore / (toolsData.length * 100)) * 100);
+                let rankTitle = 'Técnico en Formación';
+                let rankMessage = 'Buen intento. Te recomendamos repasar las fichas técnicas en la sección "Explorar Equipos" para dominar cada herramienta.';
+
+                if (percentage === 100) {
+                    rankTitle = '¡Ingeniero Maestro de Soporte!';
+                    rankMessage = '¡Puntuación perfecta! Conoces a la perfección para qué sirve cada herramienta y cómo proteger el hardware.';
+                } else if (percentage >= 60) {
+                    rankTitle = 'Técnico de Soporte Certificado';
+                    rankMessage = '¡Muy buen trabajo! Tienes claros los fundamentos de mantenimiento preventivo y correctivo.';
+                }
+
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-5">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                            <i class="ph-fill ph-trophy text-5xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Resultado Final: ${percentage}%</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${rankTitle}</h3>
+                            <p class="text-slate-400 text-sm max-w-md mx-auto mt-2 leading-relaxed">${rankMessage}</p>
+                        </div>
+                        <div class="inline-block bg-slate-950 border border-slate-800 px-6 py-3 rounded-xl">
+                            <span class="text-slate-400 text-xs block">Puntuación Total Obtenida</span>
+                            <span class="text-2xl font-black text-amber-400">${quizScore} puntos</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                            <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                                <span>Repetir Cuestionario</span>
+                            </button>
+                            <button onclick="switchMode('explore')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-toolbox"></i>
+                                <span>Repasar Fichas Técnicas</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Renderizar Pregunta Actual
+            answeredCurrent = false;
+            const tool = toolsData[currentQuizIndex];
+            const progressPercent = ((currentQuizIndex + 1) / toolsData.length) * 100;
+
+            progressLabel.textContent = `Equipo ${currentQuizIndex + 1} de ${toolsData.length} • ${tool.category}`;
+            progressBar.style.width = `${progressPercent}%`;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Imagen del Equipo Consultado -->
+                    <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-950/70 p-5 rounded-2xl border border-slate-800">
+                        <div class="w-40 h-40 rounded-xl bg-white p-3 flex items-center justify-center shrink-0 shadow-inner">
+                            <img src="${tool.file}" alt="${tool.name}" class="max-h-full max-w-full object-contain"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden flex-col items-center justify-center w-full h-full bg-slate-900 rounded-lg">
+                                ${tool.svgFallback}
+                            </div>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-2">
+                                ${tool.name}
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">
+                                ${tool.question}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Opciones de Respuesta -->
+                    <div id="quiz-options" class="space-y-3">
+                        ${tool.options.map((opt, idx) => `
+                            <button onclick="selectQuizOption(${idx})" id="opt-btn-${idx}"
+                                class="w-full text-left p-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/60 text-slate-200 text-sm sm:text-base transition-all flex items-start gap-3 group">
+                                <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 group-hover:border-cyan-400 text-cyan-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${String.fromCharCode(65 + idx)}
+                                </span>
+                                <span class="leading-relaxed">${opt.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Caja de Retroalimentación (Oculta hasta responder) -->
+                    <div id="quiz-feedback" class="hidden rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+                    <!-- Botón Siguiente (Oculto hasta responder) -->
+                    <div id="quiz-next-wrapper" class="hidden flex justify-end pt-2">
+                        <button onclick="nextQuizQuestion()" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-cyan-500/20">
+                            <span>${currentQuizIndex === toolsData.length - 1 ? 'Ver Resultados Finales' : 'Siguiente Equipo'}</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectQuizOption(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const tool = toolsData[currentQuizIndex];
+            const chosenOption = tool.options[selectedIndex];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const nextWrapper = document.getElementById('quiz-next-wrapper');
+
+            // Estilizar todas las opciones para mostrar cuál era correcta
+            tool.options.forEach((opt, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800', 'hover:border-cyan-500/60');
+
+                if (opt.correct) {
+                    btn.classList.remove('bg-slate-800/80', 'border-slate-700');
+                    btn.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200');
+                } else if (idx === selectedIndex && !opt.correct) {
+                    btn.classList.remove('bg-slate-800/80', 'border-slate-700');
+                    btn.classList.add('bg-rose-950/60', 'border-rose-500', 'text-rose-200');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Mostrar retroalimentación educativa
+            feedbackBox.classList.remove('hidden');
+            if (chosenOption.correct) {
+                quizScore += 100;
+                document.getElementById('quiz-score-badge').textContent = `Puntaje: ${quizScore} / ${toolsData.length * 100} pts`;
+                feedbackBox.className = 'rounded-xl p-4 border bg-emerald-950/40 border-emerald-500/50 text-emerald-200 text-sm leading-relaxed animate-card';
+                feedbackBox.innerHTML = `<div class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-emerald-400 text-xl shrink-0 mt-0.5"></i><div><strong class="block text-emerald-400 mb-0.5">¡Respuesta Correcta! (+100 pts)</strong>${chosenOption.feedback}</div></div>`;
+            } else {
+                feedbackBox.className = 'rounded-xl p-4 border bg-rose-950/40 border-rose-500/50 text-rose-200 text-sm leading-relaxed animate-card';
+                feedbackBox.innerHTML = `<div class="flex items-start gap-2.5"><i class="ph-fill ph-x-circle text-rose-400 text-xl shrink-0 mt-0.5"></i><div><strong class="block text-rose-400 mb-0.5">Observación Técnica:</strong>${chosenOption.feedback}</div></div>`;
+            }
+
+            nextWrapper.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            renderQuizQuestion();
+        }
+
+        // Inicializar la galería al cargar la página
+        window.addEventListener('DOMContentLoaded', renderGallery);
+    </script>
+</body>
+</html>
